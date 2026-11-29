@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КОД X — Официальные правила и справочник</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --accent-green: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+    /* Боковой указатель */
+    nav {
+      width: 260px;
+      background: #0b1120;
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    nav h2 {
+      color: var(--accent);
+      margin-top: 0;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+    nav a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    nav a:hover {
+      background: var(--card);
+      color: var(--text);
+    }
+    /* Основной контент */
+    main {
+      flex: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .search-box {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      margin-bottom: 24px;
+    }
+    #searchInput {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--accent);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    h3 { color: var(--accent); margin-top: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .example {
+      background: #0f172a;
+      border-left: 4px solid var(--accent-green);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 12px;
+    }
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      nav { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <h2>КОД X</h2>
+  <p style="font-size:0.85rem; color:var(--muted);">Указатель разделов</p>
+  <a href="#sec1">1. Общие сведения</a>
+  <a href="#sec2">2. Состав игры</a>
+  <a href="#sec3">3. Сборка руки</a>
+  <a href="#sec4">4. Ход раунда</a>
+  <a href="#sec5">5. Скобки и умножение</a>
+  <a href="#sec6">6. Подсчет очков</a>
+  <a href="#sec7">7. Усложнения</a>
+  <a href="#sec8">8. Споры и «Контрольный X»</a>
+</nav>
+
+<main>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Поиск по правилам (например: скобки, усложнение, 50 секунд, ноль)..." />
+  </div>
+
+  <section id="sec1" class="rule-block">
+    <span class="badge">База</span>
+    <h3>1. Общие сведения</h3>
+    <p><strong>Игроки:</strong> от 4 человек, две равные команды (2×2, 3×3 и т. д.). Возраст: 7+ класс / 13+ лет.</p>
+    <p><strong>Цель:</strong> первым набрать <strong>10 победных очков</strong>, составляя алгебраические выражения и находя для них равносильные пары (⇔).</p>
+    <p><strong>Главные законы:</strong> переменная <strong>X никогда не равна нулю (X ≠ 0)</strong>. Деление на ноль и выражение 0⁰ запрещены. В выражении обязательно нужно использовать переменную X</p>
+  </section>
+
+  <section id="sec2" class="rule-block">
+    <span class="badge">Компоненты</span>
+    <h3>2. Состав игры</h3>
+    <ul>
+      <li><strong>Числа (синие карты):</strong> цифры и числа работают как слагаемые или коэффициенты (например: 8 и X = 8x).</li>
+      <li><strong>Переменная (оранжевые карты):</strong> X, -X, а также готовые блоки X², X³, √X.</li>
+      <li><strong>Модификаторы (фиолетовые карты):</strong> степенные показатели 0,2,3; корень «√» и дробная черта.</li>
+      <li><strong>Дополнительно:</strong> колода «Усложнений», колода «Контрольный X» и двое песочных часов на 30 секунд.</li>
+    </ul>
+  </section>
+
+  <section id="sec3" class="rule-block">
+    <span class="badge">Подготовка</span>
+    <h3>3. Сборка руки</h3>
+    <p>Перед каждым раундом игроки вслепую добирают руку до <strong>4 карт</strong> из любых 4 базовых колод на свой выбор, по желанию также усложнение.</p>
+    <p>Перед запуском таймера у команды есть 10 секунд на тихий брифинг (показывать карты партнёрам нельзя).</p>
+  </section>
+
+  <section id="sec4" class="rule-block">
+    <span class="badge">Геймплей</span>
+    <h3>4. Ход раунда: на <strong>Атаку</strong> дается 30 секунд, а на <strong>Защиту</strong> 45 секунд.</h3>
+    <p><strong>Фаза 1. Атака:</strong> игроки атакующей команды по очереди выкладывают по <strong>1 или 2 карты</strong>, собирая выражение с обязательной неизвестной X.</p>
+    <p><strong>Фаза 2. Защита:</strong> участники противоположной команды должны собрать другое выражение, равносильное (⇔) выражению атакующей команды при любом X ≠ 0.</p>
+    <div class="example">
+      <strong>Пример:</strong> Атака выложила <code>-7x + (x² - 0,006x⁴ + 9)⁰ - 1</code>. Защита ответила <code>x - 8x</code>. Так как при любом Х ≠ 0 ответы равны, оба выражения равносильны <code>-7x</code>.
+    </div>
+  </section>
+
+  <section id="sec5" class="rule-block">
+    <span class="badge">Тактика</span>
+    <h3>5. Правило и бонус скобок</h3>
+    <p>Карты <code>(</code> и <code>)</code> отдельные. Если игрок открыл скобку, команда обязана закрыть её до конца таймера, иначе команде этого выражения будет засчитана ошибка.</p>
+    <p><strong>Бонус:</strong> перед открывающей скобкой или после закрывающей знак умножения <code>×</code> ставить не нужно (например, <code>2(x - 1)</code>).</p>
+  </section>
+
+  <section id="sec6" class="rule-block">
+    <span class="badge">Очки</span>
+    <h3>6. Базовый подсчет очков</h3>
+    <ul>
+      <li><strong>Успешная защита (выражения равносильны):</strong> Защита получает <strong>1 очко</strong>.</li>
+      <li><strong>Успешная атака (защита ошиблась или не успела за 45 секунд):</strong> Атака получает <strong>2 очка</strong>.</li>
+      <li><strong>Протест на ошибку в атаке:</strong> если атакующая команда сама составила некорректное выражение, участник команды защиты должен сказать «<strong>Протест!</strong>», за что его команда сразу получает <strong>1 очко</strong>.</li>
+    </ul>
+  </section>
+
+  <section id="sec7" class="rule-block">
+    <span class="badge">Риск</span>
+    <h3>7. Механика усложнений</h3>
+    <p>Перед ходом соперников команда может потратить <strong>1 очко</strong> со своего счета и вытянуть карту Усложнения для соперников.</p>
+    <ul>
+      <li><strong>Если соперники справились:</strong> они получают базовые очки за раунд <strong>+ 1 бонусное очко</strong> за преодоление усложнения.</li>
+      <li><strong>Если соперники ошиблись:</strong> команда, купившая усложнение, получает базовую награду <strong>+ 2 очка</strong> сверху.</li>
+    </ul>
+  </section>
+
+  <section id="sec8" class="rule-block">
+    <span class="badge">Арбитраж</span>
+    <h3>8. Разрешение споров («Контрольный X»)</h3>
+    <p>При споре о равносильности тянется карта из колоды «Контрольный X». Число подставляется вместо X в оба выражения: если результаты не совпали — ошибка доказана.</p>
+  </section>
+</main>
+
+<script>
+  const input = document.getElementById('searchInput');
+  const blocks = document.querySelectorAll('.rule-block');
+  input.addEventListener('input', () => {
+    const query = input.value.toLowerCase().trim();
+    blocks.forEach(block => {
+      const text = block.innerText.toLowerCase();
+      block.style.display = text.includes(query) ? 'block' : 'none';
+    });
+  });
+</script>
+</body>
+</html>
+
